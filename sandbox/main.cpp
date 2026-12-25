@@ -38,13 +38,24 @@ int main(int argc, char* argv[])
           << SDL_GetPixelFormatName(surface->format->format)
           << '\n';
 
-    renderer::Pixel pixelRed{255, 0, 0, 255};
+
+
+
+    int width = buffer.getWidth();
+    int height = buffer.getHeight();
 
     for (int y = 0; y < buffer.getHeight(); y++)
     {
         for (int x = 0; x < buffer.getWidth(); x++)
         {
-            buffer.setPixel(x, y, pixelRed);
+
+            renderer::Pixel pixel{
+                .R = static_cast<std::uint8_t>(255 * x / (width - 1)),
+                .G = static_cast<std::uint8_t>(255 * y / (height -1)),
+                .B = 0,
+                .Alpha = 255
+            };
+            buffer.setPixel(x, y, pixel);
         }
     }
 

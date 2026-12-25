@@ -22,3 +22,28 @@ if(TARGET SDL2::SDL2main)
 endif()
 
 target_link_libraries(sandbox PRIVATE SDL2::SDL2)
+
+
+add_library(renderer STATIC
+    src/Framebuffer.cpp
+)
+
+target_include_directories(renderer PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+)
+
+target_link_libraries(sandbox PRIVATE renderer)
+
+
+enable_testing()
+
+add_executable(framebuffer_tests
+    tests/FramebufferTests.cpp
+)
+
+target_link_libraries(framebuffer_tests PRIVATE renderer)
+
+add_test(
+    NAME FramebufferTests
+    COMMAND framebuffer_tests
+)

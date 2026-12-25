@@ -55,5 +55,9 @@ namespace renderer{
         return pixels[to_index(idx, idy)];
     }
 
+    const Pixel* Framebuffer::data() const{
+        return pixels.data();
+    }
+
 
 }

@@ -17,6 +17,8 @@ namespace renderer{
         int getWidth() const;
         int getHeight() const;
 
+        const Pixel* data() const;
+
     private:
 
         int width = 0;

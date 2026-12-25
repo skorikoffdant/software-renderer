@@ -1,5 +1,6 @@
 #include <SDL.h>
 #include <iostream>
+#include <renderer/Framebuffer.hpp>
 
 int main(int argc, char* argv[])
 {
@@ -24,6 +25,41 @@ int main(int argc, char* argv[])
         SDL_Quit();
         return 1;
     }
+
+    renderer::Framebuffer buffer(800, 600);
+
+    SDL_Surface* surface = SDL_GetWindowSurface(window);
+
+    std::cout << "Surface width: " << surface->w << '\n';
+    std::cout << "Surface height: " << surface->h << '\n';
+    std::cout << "Surface pitch: " << surface->pitch << '\n';
+
+    std::cout << "Surface format: "
+          << SDL_GetPixelFormatName(surface->format->format)
+          << '\n';
+
+    renderer::Pixel pixelRed{255, 0, 0, 255};
+
+    for (int y = 0; y < buffer.getHeight(); y++)
+    {
+        for (int x = 0; x < buffer.getWidth(); x++)
+        {
+            buffer.setPixel(x, y, pixelRed);
+        }
+    }
+
+    int result = SDL_ConvertPixels(
+        buffer.getWidth(),
+        buffer.getHeight(),
+        SDL_PIXELFORMAT_RGBA32,
+        buffer.data(),
+        buffer.getWidth() * sizeof(renderer::Pixel),
+        surface->format->format,
+        surface->pixels,
+        surface->pitch
+    );
+
+    SDL_UpdateWindowSurface(window);
 
     SDL_Event event;
 

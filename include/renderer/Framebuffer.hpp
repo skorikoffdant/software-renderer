@@ -19,13 +19,15 @@ namespace renderer{
 
         const Pixel* data() const;
 
+        void clear(Pixel color = Pixel{});
+
     private:
 
         int width = 0;
         int height = 0;
 
         std::vector<Pixel> pixels;
-
+    
         std::size_t to_index(int idx, int idy) const;
         bool is_valid(int idx, int idy) const;
 

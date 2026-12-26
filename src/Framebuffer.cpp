@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <renderer/Framebuffer.hpp>
 #include <iostream>
 #include <stdexcept>
@@ -59,5 +60,8 @@ namespace renderer{
         return pixels.data();
     }
 
-
+    void Framebuffer::clear(Pixel color)
+    {
+        std::fill(pixels.begin(), pixels.end(), color);
+    }
 }

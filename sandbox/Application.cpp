@@ -3,6 +3,8 @@
 #include <chrono>
 #include <thread>
 #include <cassert>
+#include <cmath>
+#include <numbers>
 
 namespace colors = renderer::colors;
 
@@ -73,34 +75,29 @@ namespace sandbox
 
         framebuffer.clear(colors::Black);
 
-        // 1. Shallow positive slope
-        rasterizer.drawLineNaive(
-            50, 350, 50, 150, colors::Red
-        );
+        using Clock = std::chrono::steady_clock;
+        static const auto start = Clock::now();
 
-        // 2. Steep positive slope
-        rasterizer.drawLineNaive(
-            500, 600, 50, 250, colors::Green
-        );
+        const double time = std::chrono::duration<double>(
+            Clock::now() - start
+        ).count();
 
-        // 3. Negative slope
-        rasterizer.drawLineNaive(
-            50, 350, 350, 250, colors::Cyan
-        );
+        const double angle = time * std::numbers::pi / 2.0;
 
-        // 4. Reversed endpoints
-        rasterizer.drawLineNaive(
-            750, 450, 350, 250, colors::Gold
-        );
+        const int cx = framebuffer.getWidth() / 2;
+        const int cy = framebuffer.getHeight() / 2;
 
-        // 5. Horizontal line
-        rasterizer.drawLineNaive(
-            50, 350, 450, 450, colors::Magenta
-        );
+        const double radius = 200.0;
 
-        // 6. Vertical line
+        const int dx = std::round(radius * std::cos(angle));
+        const int dy = std::round(radius * std::sin(angle));
+
         rasterizer.drawLineNaive(
-            600, 600, 400, 550, colors::White
+            cx - dx,
+            cx + dx,
+            cy - dy,
+            cy + dy,
+            colors::Cyan
         );
 
         window.present(framebuffer);

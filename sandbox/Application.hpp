@@ -2,6 +2,7 @@
 
 #include "Window.hpp"
 #include <renderer/Framebuffer.hpp>
+#include <renderer/Rasterizer.hpp>
 
 namespace sandbox
 {
@@ -14,6 +15,9 @@ namespace sandbox
 
     private:
         renderer::Framebuffer framebuffer;
+
+        renderer::Rasterizer rasterizer;
+
         Window window;
 
         bool running = true;

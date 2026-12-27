@@ -28,6 +28,7 @@ target_link_libraries(sandbox PRIVATE SDL2::SDL2)
 
 add_library(renderer STATIC
     src/Framebuffer.cpp
+    src/Rasterizer.cpp
 )
 
 target_include_directories(renderer PUBLIC

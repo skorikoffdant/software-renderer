@@ -1,13 +1,17 @@
 #include "Application.hpp"
-
+#include <renderer/Colors.hpp>
 #include <chrono>
 #include <thread>
+#include <cassert>
+
+namespace colors = renderer::colors;
 
 namespace sandbox
 {
     Application::Application(int width, int height)
         : framebuffer(width, height),
-          window("Software Renderer", width, height)
+        rasterizer(framebuffer),
+        window("Software Renderer", width, height)
     {
     }
 
@@ -66,30 +70,40 @@ namespace sandbox
 
     void Application::render()
     {
-        framebuffer.clear();
 
-        const int width = framebuffer.getWidth();
-        const int height = framebuffer.getHeight();
+        framebuffer.clear(colors::Black);
 
-        for (int y = 0; y < height; ++y)
-        {
-            for (int x = 0; x < width; ++x)
-            {
-                const renderer::Pixel pixel{
-                    .R = static_cast<std::uint8_t>(
-                        width > 1 ? 255 * x / (width - 1) : 0
-                    ),
-                    .G = static_cast<std::uint8_t>(
-                        height > 1 ? 255 * y / (height - 1) : 0
-                    ),
-                    .B = 0,
-                    .Alpha = 255
-                };
+        // 1. Shallow positive slope
+        rasterizer.drawLineNaive(
+            50, 350, 50, 150, colors::Red
+        );
 
-                framebuffer.setPixel(x, y, pixel);
-            }
-        }
+        // 2. Steep positive slope
+        rasterizer.drawLineNaive(
+            500, 600, 50, 250, colors::Green
+        );
+
+        // 3. Negative slope
+        rasterizer.drawLineNaive(
+            50, 350, 350, 250, colors::Cyan
+        );
+
+        // 4. Reversed endpoints
+        rasterizer.drawLineNaive(
+            750, 450, 350, 250, colors::Gold
+        );
+
+        // 5. Horizontal line
+        rasterizer.drawLineNaive(
+            50, 350, 450, 450, colors::Magenta
+        );
+
+        // 6. Vertical line
+        rasterizer.drawLineNaive(
+            600, 600, 400, 550, colors::White
+        );
 
         window.present(framebuffer);
+
     }
 }

@@ -5,3 +5,6 @@ cmake-build-*/
 compile_commands.json
 CMakeUserPresets.json
 .vscode/
+
+# Local tests
+/tests/

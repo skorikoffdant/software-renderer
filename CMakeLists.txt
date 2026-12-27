@@ -40,14 +40,33 @@ target_link_libraries(sandbox PRIVATE renderer)
 
 enable_testing()
 
-add_executable(framebuffer_tests
-    tests/FramebufferTests.cpp
-)
 
-target_link_libraries(framebuffer_tests PRIVATE renderer)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/FramebufferTests.cpp"
+   AND EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/RasterizerTests.cpp")
 
-add_test(
-    NAME FramebufferTests
-    COMMAND framebuffer_tests
-)
+    add_executable(framebuffer_tests
+        tests/FramebufferTests.cpp
+    )
+
+
+
+    add_executable(rasterizer_tests
+        tests/RasterizerTests.cpp
+    )
+
+    target_link_libraries(rasterizer_tests PRIVATE renderer)
+    target_link_libraries(framebuffer_tests PRIVATE renderer)
+
+    add_test(
+        NAME RasterizerTests
+        COMMAND rasterizer_tests
+    )
+
+
+    add_test(
+        NAME FramebufferTests
+        COMMAND framebuffer_tests
+    )
+
+endif()
 

@@ -14,4 +14,4 @@ for the implemented rendering algorithms.
 
 | Algorithm | Notes | Source notebook |
 |-----------|-------|-----------------|
-| Naive line rasterization | [PDF](docs/rasterization/naive-line.pdf) | [Xournal++](docs/rasterization/naive-line.xopp) |
+| Naive line rasterization | [PDF](docs/rasterization/NaiveRasterization.pdf) | [Xournal++](docs/rasterization/NaiveRasterization.xopp) |

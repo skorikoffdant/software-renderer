@@ -93,10 +93,8 @@ namespace sandbox
         const int dy = std::round(radius * std::sin(angle));
 
         rasterizer.drawLineNaive(
-            cx - dx,
-            cx + dx,
-            cy - dy,
-            cy + dy,
+            {cx - dx, cy - dy},
+            {cx + dx, cy + dy},
             colors::Cyan
         );
 

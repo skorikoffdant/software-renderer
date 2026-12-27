@@ -2,15 +2,15 @@
 #include "Pixel.hpp"
 #include <vector>
 #include <cstddef>
-
+#include "Point2D.hpp"
 
 namespace renderer{
 
     class Framebuffer
     {
     public:
-        Pixel getPixel(int idx, int idy) const;
-        void setPixel(int idx, int idy, Pixel pixel);
+        Pixel getPixel(Point2D point) const;
+        void setPixel(Point2D point, Pixel pixel);
 
         Framebuffer(int width, int height);
 
@@ -28,8 +28,8 @@ namespace renderer{
 
         std::vector<Pixel> pixels;
     
-        std::size_t to_index(int idx, int idy) const;
-        bool is_valid(int idx, int idy) const;
+        std::size_t to_index(Point2D point) const;
+        bool is_valid(Point2D point) const;
 
     };
 

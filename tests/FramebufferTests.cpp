@@ -50,7 +50,7 @@ void testDefaultPixels()
     {
         for (int x = 0; x < buffer.getWidth(); ++x)
         {
-            assert(pixelsEqual(buffer.getPixel(x, y), expected));
+            assert(pixelsEqual(buffer.getPixel({x, y}), expected));
         }
     }
 }
@@ -62,11 +62,11 @@ void testPixelWriteRead()
     const Pixel red{255, 0, 0, 255};
     const Pixel black{0, 0, 0, 255};
 
-    buffer.setPixel(3, 5, red);
+    buffer.setPixel({3, 5}, red);
 
-    assert(pixelsEqual(buffer.getPixel(3, 5), red));
-    assert(pixelsEqual(buffer.getPixel(4, 5), black));
-    assert(pixelsEqual(buffer.getPixel(3, 4), black));
+    assert(pixelsEqual(buffer.getPixel({3, 5}), red));
+    assert(pixelsEqual(buffer.getPixel({4, 5}), black));
+    assert(pixelsEqual(buffer.getPixel({3, 4}), black));
 }
 
 void testCorners()
@@ -78,15 +78,15 @@ void testCorners()
     const Pixel blue{0, 0, 255, 255};
     const Pixel white{255, 255, 255, 255};
 
-    buffer.setPixel(0, 0, red);
-    buffer.setPixel(7, 0, green);
-    buffer.setPixel(0, 4, blue);
-    buffer.setPixel(7, 4, white);
+    buffer.setPixel({0, 0}, red);
+    buffer.setPixel({7, 0}, green);
+    buffer.setPixel({0, 4}, blue);
+    buffer.setPixel({7, 4}, white);
 
-    assert(pixelsEqual(buffer.getPixel(0, 0), red));
-    assert(pixelsEqual(buffer.getPixel(7, 0), green));
-    assert(pixelsEqual(buffer.getPixel(0, 4), blue));
-    assert(pixelsEqual(buffer.getPixel(7, 4), white));
+    assert(pixelsEqual(buffer.getPixel({0, 0}), red));
+    assert(pixelsEqual(buffer.getPixel({7, 0}), green));
+    assert(pixelsEqual(buffer.getPixel({0, 4}), blue));
+    assert(pixelsEqual(buffer.getPixel({7, 4}), white));
 }
 
 void testInvalidCoordinates()
@@ -97,47 +97,47 @@ void testInvalidCoordinates()
 
     expectInvalidArgument([&]()
     {
-        buffer.setPixel(-1, 0, red);
+        buffer.setPixel({-1, 0}, red);
     });
 
     expectInvalidArgument([&]()
     {
-        buffer.setPixel(0, -1, red);
+        buffer.setPixel({0, -1}, red);
     });
 
     expectInvalidArgument([&]()
     {
-        buffer.setPixel(5, 0, red);
+        buffer.setPixel({5, 0}, red);
     });
 
     expectInvalidArgument([&]()
     {
-        buffer.setPixel(0, 3, red);
+        buffer.setPixel({0, 3}, red);
     });
 
     expectInvalidArgument([&]()
     {
-        buffer.getPixel(-1, 0);
+        buffer.getPixel({-1, 0});
     });
 
     expectInvalidArgument([&]()
     {
-        buffer.getPixel(0, -1);
+        buffer.getPixel({0, -1});
     });
 
     expectInvalidArgument([&]()
     {
-        buffer.getPixel(5, 0);
+        buffer.getPixel({5, 0});
     });
 
     expectInvalidArgument([&]()
     {
-        buffer.getPixel(0, 3);
+        buffer.getPixel({0, 3});
     });
 
     // Invalid writes must not modify valid pixels.
-    assert(pixelsEqual(buffer.getPixel(0, 0), Pixel{}));
-    assert(pixelsEqual(buffer.getPixel(0, 1), Pixel{}));
+    assert(pixelsEqual(buffer.getPixel({0, 0}), Pixel{}));
+    assert(pixelsEqual(buffer.getPixel({0, 1}), Pixel{}));
 }
 
 void testInvalidDimensions()
@@ -169,9 +169,9 @@ void testSinglePixelFramebuffer()
 
     const Pixel color{100, 150, 200, 128};
 
-    buffer.setPixel(0, 0, color);
+    buffer.setPixel({0, 0}, color);
 
-    assert(pixelsEqual(buffer.getPixel(0, 0), color));
+    assert(pixelsEqual(buffer.getPixel({0, 0}), color));
 }
 
 int main()

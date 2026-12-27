@@ -1,3 +1,4 @@
+
 #include <algorithm>
 #include <renderer/Framebuffer.hpp>
 #include <iostream>
@@ -7,15 +8,20 @@
 
 namespace renderer{
 
-    bool Framebuffer::is_valid(int idx, int idy) const{
+    bool Framebuffer::is_valid(Point2D point) const{
+
+        const auto& [idx, idy] = point;
 
         return idx >= 0 && idx < width && idy >= 0 && idy < height;
 
     }
 
-    std::size_t Framebuffer::to_index(int idx, int idy) const
+    std::size_t Framebuffer::to_index(Point2D point) const
     {   
-        if(!is_valid(idx, idy)){
+
+        const auto& [idx, idy] = point;
+
+        if(!is_valid(point)){
             throw std::invalid_argument("Invalid idx/idy to index conversion (check dimensions of the image)");
         }
 
@@ -47,13 +53,13 @@ namespace renderer{
 
     }
 
-    void Framebuffer::setPixel(int idx, int idy, Pixel pixel)
+    void Framebuffer::setPixel(Point2D point, Pixel pixel)
     {
-        pixels[to_index(idx, idy)] = pixel;
+        pixels[to_index(point)] = pixel;
     }
 
-    Pixel Framebuffer::getPixel(int idx, int idy) const{
-        return pixels[to_index(idx, idy)];
+    Pixel Framebuffer::getPixel(Point2D point) const{
+        return pixels[to_index(point)];
     }
 
     const Pixel* Framebuffer::data() const{

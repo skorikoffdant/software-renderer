@@ -17,6 +17,7 @@ namespace renderer{
         void drawLineNaive(Point2D start, Point2D end, Pixel color);
         void drawLineDDA(Point2D start, Point2D end, Pixel color);
         void drawLineDDADominantAxis(Point2D start, Point2D end, Pixel color);
+        void drawLineBresenham(Point2D start, Point2D end, Pixel color);
 
     private:
 

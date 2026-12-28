@@ -164,5 +164,69 @@ namespace renderer{
     }
 
 
+    // Bresenham line rasterization using incremental integer error
+    // and dominant-axis traversal for all eight octants.
+    // No floating-point arithmetic or rounding operations.
+    //
+    // Mathematical derivation:
+    // docs/rasterization/BresenhamRasterization.pdf
+
+    void Rasterizer::drawLineBresenham(Point2D start, Point2D end, Pixel color)
+    {
+
+        auto& [x0, y0] = start;
+        auto& [x1, y1] = end;
+
+        if(start == end){framebuffer.setPixel(start, color); return;}
+
+        int delta_x = x1 - x0;
+        int delta_y = y1 - y0;
+
+        int dx = std::abs(delta_x);
+        int dy = std::abs(delta_y);
+
+        
+        int sx = 0;
+        int sy = 0;
+
+        if(delta_x > 0){sx = 1;}else if(delta_x < 0){sx = -1;}else{sx = 0;}
+        if(delta_y > 0){sy = 1;}else if(delta_y < 0){sy = -1;}else{sy = 0;}
+
+
+        int du = std::max(dx, dy);
+        int dv = std::min(dx, dy);
+
+        bool x_dominant = dx >= dy;
+
+
+        int e = 0;
+
+        int dvv = 2 * dv;
+        int duu = 2 * du;
+
+        for (int i = 0; i <= du; i++){
+
+
+            framebuffer.setPixel({x0, y0}, color);
+            if (i == du){break;}
+
+            e += dvv;
+
+            if(e >= du){
+                x0 += sx;
+                y0 += sy;
+                e -= duu;
+            }
+            else {
+                if(x_dominant){x0 += sx;}
+                else{y0 += sy;}
+            }
+
+        }
+
+
+
+    }
+
 
 }

@@ -92,7 +92,7 @@ namespace sandbox
         const int dx = std::round(radius * std::cos(angle));
         const int dy = std::round(radius * std::sin(angle));
 
-        rasterizer.drawLineNaive(
+        rasterizer.drawLineBresenham(
             {cx - dx, cy - dy},
             {cx + dx, cy + dy},
             colors::Cyan
